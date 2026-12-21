@@ -28,7 +28,7 @@ Trình duyệt mở tại http://localhost:8501
 - Trigger: `Onhand ≤ Min` → đặt `Max − Onhand`, làm tròn LÊN đơn vị nguyên.
 - **Onhand HN** và **Onhand HCM** luôn điền ở mọi dòng để đối chiếu.
 - Sort: **Stago trước, Sebia sau**; trong brand **A–Z theo Item Name**.
-- **Cost** = `Quantity × Unit Price (USD)`, cột nằm ngay sau **Quantity**.
+- **Cost** = `Quantity × Unit Price (USD)`. File Excel xuất ra có cột **Unit Price** (cost per item) ngay trước **Cost**.
 - **Nguồn giá**: DUY NHẤT từ `partlist.xlsx` (cột `Unit Price`), tra theo mã 2026 và Former P/N. `standard.xlsx` KHÔNG còn cột giá. Item nhập tay ngoài standard vẫn có giá nếu partlist có.
 - Item nhập tay: ô **Item Name** để trống sẽ **tự tra tên** từ `partlist.xlsx` (SPP master); tên nhập tay được ưu tiên nếu có.
 
@@ -42,7 +42,7 @@ Không cần sửa code.
 
 ## Cấu trúc mã nguồn
 - `engine.py`  — logic thuần (nạp tiêu chuẩn, gom tồn, khớp mã, tính đặt hàng). Test được độc lập.
-- `writer.py`  — xuất Excel chuẩn MGV (14 cột, dropdown Item Group).
+- `writer.py`  — xuất Excel chuẩn MGV (15 cột, có Unit Price, dropdown Item Group).
 - `app.py`     — giao diện Streamlit.
 - `standard.xlsx` — tiêu chuẩn tồn kho (có cột `Unit Price (USD)`).
 - `partlist.xlsx` — SPP master: tra **tên** và **đơn giá** từ mã (cột `Unit Price`). Cập nhật giá tại đây.
